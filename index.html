@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alpha Space</title>
+  <meta name="description" content="Alpha Space helps you discover free online opportunities like airdrops, grants, quests, and reward programs." />
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: #0e1b2d;
+      --panel-2: #13233a;
+      --text: #e8eef8;
+      --muted: #9fb0c8;
+      --line: rgba(255,255,255,.08);
+      --accent: #49b3ff;
+      --accent-2: #7dffb3;
+      --danger: #ff7b7b;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+      --radius: 18px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #06101d 0%, #0a1524 100%);
+      color: var(--text);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(100% - 32px, var(--max)); margin: 0 auto; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7,17,31,.7);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .3px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      color: #04111d;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #07111f;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .18s ease, opacity .18s ease, background .18s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .hero {
+      padding: 80px 0 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: rgba(255,255,255,.03);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.3rem, 6vw, 4.8rem);
+      line-height: 1.02;
+      letter-spacing: -1.8px;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 700px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .hero-card,
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card { padding: 22px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .stat small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .stat strong {
+      font-size: 1.5rem;
+    }
+
+    section { padding: 34px 0; }
+
+    .section-head {
+      margin-bottom: 18px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 680px;
+      line-height: 1.7;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature, .opportunity, .step, .faq-item {
+      padding: 20px;
+    }
+
+    .feature h3, .opportunity h3, .step h3, .faq-item h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+
+    .muted { color: var(--muted); line-height: 1.7; }
+
+    .chips {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .opportunity-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--accent-2);
+      background: rgba(125,255,179,.08);
+      white-space: nowrap;
+    }
+
+    .progress-wrap {
+      margin-top: 14px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      overflow: hidden;
+    }
+
+    .progress > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step-number {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(73,179,255,.12);
+      border: 1px solid rgba(73,179,255,.25);
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .cta {
+      padding: 26px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .cta h3 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+    }
+
+    .footer {
+      padding: 30px 0 45px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent-2);
+      box-shadow: 0 0 20px rgba(125,255,179,.75);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-3,
+      .steps { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding-top: 54px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark">A</span>
+        <span>Alpha Space</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#opportunities">Opportunities</a>
+        <a href="#how">How it works</a>
+      </div>
+      <a class="btn secondary" href="#join">Get Started</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">⚡ Lightweight launch version</div>
+        <h1>Track free online opportunities in one clean dashboard.</h1>
+        <p>
+          Alpha Space is a simple web platform for discovering and organizing reward-based opportunities like airdrops, grants, quests, and community programs. This version is intentionally lightweight, fast, and easy to upload to GitHub or deploy on Vercel.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#opportunities">Explore Demo</a>
+          <a class="btn secondary" href="#how">See How It Works</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="section-head" style="margin-bottom:14px">
+          <div>
+            <h2 style="font-size:1.2rem; margin:0 0 6px">Dashboard Snapshot</h2>
+            <p style="font-size:14px">Demo cards you can later connect to real APIs or a database.</p>
+          </div>
+          <div class="status"><span class="dot"></span>Live preview</div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <small>Open Opportunities</small>
+            <strong id="openCount">12</strong>
+          </div>
+          <div class="stat">
+            <small>Completed Tasks</small>
+            <strong id="completedCount">5</strong>
+          </div>
+          <div class="stat">
+            <small>Potential Rewards</small>
+            <strong>$320</strong>
+          </div>
+          <div class="stat">
+            <small>Pending Review</small>
+            <strong>3</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Why this version is better for you right now</h2>
+            <p>This build keeps things dead simple: one file, no heavy dependencies, no node_modules in the repo, and no giant assets to break GitHub uploads.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card feature">
+            <h3>Ultra-light</h3>
+            <p class="muted">Just one HTML file with built-in styling and JavaScript. Easy to upload, easy to edit, and fast to deploy.</p>
+          </article>
+          <article class="card feature">
+            <h3>Looks modern</h3>
+            <p class="muted">You still get a polished landing page, clean cards, good spacing, and a dashboard feel without heavy frameworks.</p>
+          </article>
+          <article class="card feature">
+            <h3>Expandable later</h3>
+            <p class="muted">When you're ready, this can be upgraded into React, Next.js, Supabase, or a full admin dashboard without throwing away the idea.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="opportunities">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Demo opportunity board</h2>
+            <p>These are sample listings to show what Alpha Space can display. You can edit the text directly inside this file and swap in your own categories later.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card opportunity">
+            <div class="opportunity-top">
+              <div>
+                <h3>Crypto Quest Campaign</h3>
+                <p class="muted">Complete social tasks and wallet actions to qualify for a reward pool.</p>
+              </div>
+              <span class="pill">Quest</span>
+            </div>
+            <div class="chips">
+              <span class="chip">Easy</span>
+              <span class="chip">Beginner</span>
+              <span class="chip">Wallet needed</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Completion</span><span>68%</span></div>
+              <div class="progress"><span style="width:68%"></span></div>
+            </div>
+          </article>
+
+          <article class="card opportunity">
+            <div class="opportunity-top">
+              <div>
+                <h3>Community Builder Grant</h3>
+                <p class="muted">A small grant program for creators growing niche communities and useful resources.</p>
+              </div>
+              <span class="pill">Grant</span>
+            </div>
+            <div class="chips">
+              <span class="chip">Application</span>
+              <span class="chip">Review</span>
+              <span class="chip">Medium effort</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Completion</span><span>45%</span></div>
+              <div class="progress"><span style="width:45%"></span></div>
+            </div>
+          </article>
+
+          <article class="card opportunity">
+            <div class="opportunity-top">
+              <div>
+                <h3>Referral Reward Program</h3>
+                <p class="muted">Invite users into a waitlist or beta program and unlock milestone-based rewards.</p>
+              </div>
+              <span class="pill">Referral</span>
+            </div>
+            <div class="chips">
+              <span class="chip">Fast</span>
+              <span class="chip">Social</span>
+              <span class="chip">Milestones</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Completion</span><span>81%</span></div>
+              <div class="progress"><span style="width:81%"></span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>How Alpha Space works</h2>
+            <p>The concept is simple: discover opportunities, sort them by type, track progress, and later connect the system to real alerts, forms, APIs, or databases.</p>
+          </div>
+        </div>
+        <div class="steps">
+          <article class="card step">
+            <div class="step-number">1</div>
+            <h3>Discover</h3>
+            <p class="muted">Add opportunities manually or later connect feeds from programs, communities, and campaign sources.</p>
+          </article>
+          <article class="card step">
+            <div class="step-number">2</div>
+            <h3>Track</h3>
+            <p class="muted">Store progress, status, category, and estimated value in a simple dashboard view.</p>
+          </article>
+          <article class="card step">
+            <div class="step-number">3</div>
+            <h3>Withdraw or claim</h3>
+            <p class="muted">Mark when rewards become claimable and surface them clearly for action.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="join">
+      <div class="container">
+        <div class="card cta">
+          <div>
+            <h3>Ready to upload this and get moving?</h3>
+            <p class="muted">Create a new repo, upload this single file as <strong>index.html</strong>, and enable GitHub Pages or deploy it on Vercel as a static site.</p>
+          </div>
+          <div class="hero-actions" style="margin-top:0">
+            <button class="btn" id="demoButton" type="button">Run Demo Action</button>
+            <a class="btn secondary" href="#home">Back to top</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Alpha Space. Lightweight starter build.</div>
+      <div>Built for easy GitHub upload and fast deployment.</div>
+    </div>
+  </footer>
+
+  <script>
+    const yearEl = document.getElementById('year');
+    const openCount = document.getElementById('openCount');
+    const completedCount = document.getElementById('completedCount');
+    const demoButton = document.getElementById('demoButton');
+
+    yearEl.textContent = new Date().getFullYear();
+
+    demoButton.addEventListener('click', () => {
+      const currentOpen = Number(openCount.textContent);
+      const currentCompleted = Number(completedCount.textContent);
+      if (currentOpen > 0) {
+        openCount.textContent = currentOpen - 1;
+        completedCount.textContent = currentCompleted + 1;
+        demoButton.textContent = 'Demo Updated';
+      }
+    });
+  </script>
+</body>
+</html>
